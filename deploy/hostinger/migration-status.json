@@ -1,0 +1,18 @@
+{
+  "status": "incremental-migration-hosted-verification-pending",
+  "activeBackend": "lovable-cloud",
+  "target": "hostinger-node-mysql",
+  "capabilities": [
+    { "capability": "node-deployment", "status": "commands-prepared", "nextAction": "Verify custom build/start support and run on Hostinger staging" },
+    { "capability": "mysql-schema", "status": "structural-baseline-generated", "nextAction": "Confirm MySQL version and validate schema plus conversion review" },
+    { "capability": "application-services", "status": "pending", "nextAction": "Port shared adapter and dedicated database/server feature paths" },
+    { "capability": "auth-and-roles", "status": "hostinger-integrated-awaiting-hosted-role-verification", "nextAction": "Verify employee onboarding, session revocation and authorization on Hostinger" },
+    { "capability": "lead-desk", "status": "hostinger-phase2-integrated-local-tests-passed", "nextAction": "Import additive lead-support tables, redeploy and verify public enquiry/files, duplicates, follow-ups and timelines; configure independent SMTP and secret-authenticated lead scheduler" },
+    { "capability": "quotation-authoring", "status": "drafts-reviews-customer-delivery-integrated-local-tests-passed", "nextAction": "Redeploy and verify customer quote email/approval/print and advance links on Hostinger; complete additional-work quotations" },
+    { "capability": "transactional-flows", "status": "payment-links-proofs-finance-receipts-local-database-and-browser-verified", "nextAction": "Verify payment flows on Hostinger after additive payment support import; complete customer identities, refunds, project/portal UI, vendor award and closure/date guards" },
+    { "capability": "records-and-identities", "status": "preflight-and-staging-import-tool-prepared-awaiting-exports", "nextAction": "Obtain private verified exports, review identity/schema mapping, dry-run then import and reconcile on staging" },
+    { "capability": "private-files", "status": "pending", "nextAction": "Confirm durable storage and migrate file bytes with protected download paths" },
+    { "capability": "email-and-schedules", "status": "pending", "nextAction": "Configure sender and scheduled jobs on Hostinger" },
+    { "capability": "cutover", "status": "blocked-until-verification", "nextAction": "Verify all flows on staging before final sync and domain change" }
+  ]
+}

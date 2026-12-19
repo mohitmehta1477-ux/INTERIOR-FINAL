@@ -1,0 +1,11 @@
+Options -Indexes -MultiViews
+ServerSignature Off
+
+RewriteEngine On
+# Every device path, including unknown paths, goes only to the bridge front controller.
+# Existing files are not served directly and the original query string remains untouched.
+RewriteRule ^ index.php [L]
+
+<FilesMatch "(?:^\.|config|\.log$|\.json$|\.sql$)">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,1 @@
+export const offerLogoBase64: string;

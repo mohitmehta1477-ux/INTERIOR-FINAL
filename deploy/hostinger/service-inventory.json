@@ -1,0 +1,944 @@
+{
+  "status": "static-inventory-not-runtime-verification",
+  "summary": {
+    "files": 58,
+    "serverFunctions": 101
+  },
+  "paths": [
+    {
+      "path": "src/components/crm/NotificationBell.tsx",
+      "serverFunctions": 0,
+      "tables": [
+        "notifications"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/components/crm/settings/UsersTab.tsx",
+      "serverFunctions": 0,
+      "tables": [
+        "employee_personal_contacts"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/admin.functions.ts",
+      "serverFunctions": 4,
+      "tables": [
+        "profiles",
+        "user_roles",
+        "designations",
+        "employee_personal_contacts"
+      ],
+      "rpcs": [
+        "has_role"
+      ],
+      "authCalls": 4,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/approvals.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "departments",
+        "site_visit_requests",
+        "discount_approvals",
+        "quotations",
+        "profiles"
+      ],
+      "rpcs": [
+        "has_role"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/company-settings.functions.ts",
+      "serverFunctions": 4,
+      "tables": [
+        "app_settings"
+      ],
+      "rpcs": [
+        "has_role"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/company-settings.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "app_settings",
+        "services"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 1,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/crm/adapter.supabase.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "profiles",
+        "user_roles",
+        "user_permissions",
+        "departments",
+        "leads",
+        "lead_activities",
+        "audit_logs",
+        "sales_targets",
+        "services",
+        "quotations",
+        "designations",
+        "attendance",
+        "leave_requests",
+        "performance_reviews",
+        "salary_slips",
+        "offer_letters",
+        "holidays",
+        "work_logs",
+        "refund_requests",
+        "employee_documents",
+        "employee-docs"
+      ],
+      "rpcs": [
+        "super_admin_exists",
+        "list_visible_projects",
+        "approve_attendance_month",
+        "attendance_paid_days"
+      ],
+      "authCalls": 5,
+      "storageCalls": 3,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/crm/project-progress.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "project_tasks"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/demo.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "departments",
+        "designations",
+        "profiles",
+        "user_roles"
+      ],
+      "rpcs": [],
+      "authCalls": 3,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/discounts.functions.ts",
+      "serverFunctions": 4,
+      "tables": [
+        "discount_approvals",
+        "leads",
+        "profiles",
+        "notifications",
+        "quotation_status_history",
+        "quotations"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/discounts.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "departments",
+        "profiles",
+        "designations",
+        "user_roles",
+        "discount_approvals"
+      ],
+      "rpcs": [
+        "has_role"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/email.functions.ts",
+      "serverFunctions": 1,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/enquiry.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "leads",
+        "user_roles",
+        "profiles",
+        "enquiry-uploads"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 1,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/escalations.functions.ts",
+      "serverFunctions": 6,
+      "tables": [
+        "escalations",
+        "escalation_attachments",
+        "escalation_events",
+        "projects",
+        "project_updates",
+        "departments",
+        "project_members",
+        "leads",
+        "user_roles",
+        "notifications"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/escalations.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "profiles",
+        "escalation_events",
+        "escalation_attachments"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 2,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/execution-closure.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "project_updates"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/execution.functions.ts",
+      "serverFunctions": 2,
+      "tables": [],
+      "rpcs": [
+        "project_payment_status",
+        "get_execution_closure_checks"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/finance.functions.ts",
+      "serverFunctions": 10,
+      "tables": [
+        "app_settings",
+        "quotations",
+        "payment_requests",
+        "audit_logs",
+        "project_payments",
+        "payment_events",
+        "user_roles",
+        "profiles",
+        "projects"
+      ],
+      "rpcs": [
+        "has_role",
+        "is_finance_lead",
+        "is_downline",
+        "is_finance_member",
+        "confirm_project_payment",
+        "can_manage_project",
+        "can_read_project_money",
+        "can_see_project"
+      ],
+      "authCalls": 0,
+      "storageCalls": 3,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/finance.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "quotations",
+        "projects",
+        "audit_logs",
+        "leads",
+        "profiles",
+        "user_roles",
+        "departments",
+        "project_assignments",
+        "project_updates",
+        "project_payments"
+      ],
+      "rpcs": [
+        "finalize_execution_payment"
+      ],
+      "authCalls": 2,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/followups.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "leads",
+        "lead_activities",
+        "profiles"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/gst-hold.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "discount_approvals",
+        "quotation_status_history",
+        "profiles",
+        "notifications",
+        "quotations",
+        "leads"
+      ],
+      "rpcs": [
+        "notify_super_admins"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/gst.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "leads",
+        "profiles",
+        "notifications"
+      ],
+      "rpcs": [
+        "notify_super_admins"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/handover-flow.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "departments",
+        "profiles",
+        "designations",
+        "user_roles",
+        "project_handovers",
+        "projects",
+        "project_assignments",
+        "notifications",
+        "project_updates"
+      ],
+      "rpcs": [
+        "notify_super_admins"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/handover.functions.ts",
+      "serverFunctions": 3,
+      "tables": [
+        "project_handovers",
+        "projects",
+        "departments",
+        "notifications",
+        "project_updates"
+      ],
+      "rpcs": [
+        "can_manage_project",
+        "has_role",
+        "assert_execution_ready",
+        "decide_final_execution_handover"
+      ],
+      "authCalls": 0,
+      "storageCalls": 3,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/handover.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "profiles",
+        "departments",
+        "designations",
+        "projects",
+        "user_roles"
+      ],
+      "rpcs": [
+        "has_role",
+        "is_construction_head"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/interior-tasks.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "services",
+        "project_tasks"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/lead-closure.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "leads"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/notification-recipients.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "profiles",
+        "user_roles",
+        "departments",
+        "projects",
+        "project_members"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/notify.functions.ts",
+      "serverFunctions": 1,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/onboarding.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "profiles",
+        "user_roles"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/payment-events.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "payment_events"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/payment-events.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "payment_events",
+        "profiles",
+        "user_roles",
+        "notifications"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/payment-links.functions.ts",
+      "serverFunctions": 3,
+      "tables": [
+        "payment_requests",
+        "payment_events",
+        "projects",
+        "app_settings",
+        "payment-proofs",
+        "audit_logs"
+      ],
+      "rpcs": [
+        "can_manage_project",
+        "can_read_project_money"
+      ],
+      "authCalls": 0,
+      "storageCalls": 2,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/payments.functions.ts",
+      "serverFunctions": 7,
+      "tables": [
+        "project_payments",
+        "projects",
+        "project_updates",
+        "payment_requests",
+        "profiles"
+      ],
+      "rpcs": [
+        "can_read_project_money",
+        "can_set_project_dates"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/portal.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "projects",
+        "quotations",
+        "project_members",
+        "project_handovers",
+        "leads",
+        "departments",
+        "profiles",
+        "payment_requests",
+        "receipts"
+      ],
+      "rpcs": [
+        "can_see_project",
+        "can_read_project_money"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/project-dates.functions.ts",
+      "serverFunctions": 4,
+      "tables": [
+        "project_date_requests",
+        "projects",
+        "notifications",
+        "project_updates"
+      ],
+      "rpcs": [
+        "can_set_project_dates"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/project-team.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "projects"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/project-updates.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "projects",
+        "project_updates"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/projects.functions.ts",
+      "serverFunctions": 8,
+      "tables": [
+        "project_assignments",
+        "projects",
+        "project_members",
+        "profiles",
+        "departments",
+        "project_updates"
+      ],
+      "rpcs": [
+        "can_manage_project",
+        "is_construction_head"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/quotation-reminders.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "quotations",
+        "profiles",
+        "notifications"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/quotations.functions.ts",
+      "serverFunctions": 12,
+      "tables": [
+        "leads",
+        "quotations",
+        "services",
+        "quotation_status_history",
+        "audit_logs",
+        "projects",
+        "departments",
+        "profiles",
+        "user_roles",
+        "notifications",
+        "payment_requests",
+        "payment_events"
+      ],
+      "rpcs": [
+        "has_role",
+        "can_manage_project",
+        "can_see_project"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/receipts.functions.ts",
+      "serverFunctions": 2,
+      "tables": [
+        "payment_requests"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/receipts.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "payment_requests",
+        "quotations",
+        "projects"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/reconciliation.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "user_roles"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/reconciliation.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "projects",
+        "project_payments",
+        "payment_requests",
+        "payment_events"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": false,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/sla.functions.ts",
+      "serverFunctions": 1,
+      "tables": [
+        "user_roles",
+        "profiles",
+        "departments",
+        "leads",
+        "lead_activities",
+        "quotations",
+        "discount_approvals",
+        "refund_requests",
+        "project_payments",
+        "projects"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/stale-leads.functions.ts",
+      "serverFunctions": 1,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/stale-leads.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "leads",
+        "lead_activities",
+        "profiles",
+        "departments",
+        "notifications"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/tasks.functions.ts",
+      "serverFunctions": 6,
+      "tables": [
+        "project_tasks",
+        "project_task_logs",
+        "projects",
+        "departments",
+        "profiles",
+        "project_updates"
+      ],
+      "rpcs": [
+        "can_manage_project"
+      ],
+      "authCalls": 0,
+      "storageCalls": 2,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/team.functions.ts",
+      "serverFunctions": 1,
+      "tables": [],
+      "rpcs": [
+        "can_reassign_manager",
+        "reassign_team_manager"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/vendors.functions.ts",
+      "serverFunctions": 6,
+      "tables": [
+        "vendors",
+        "profiles",
+        "user_roles",
+        "projects",
+        "quotations",
+        "vendor_bids"
+      ],
+      "rpcs": [
+        "has_role",
+        "vendor_opportunities",
+        "submit_vendor_bid",
+        "is_construction_head",
+        "select_project_vendor"
+      ],
+      "authCalls": 2,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/visit-reports.functions.ts",
+      "serverFunctions": 2,
+      "tables": [
+        "site_visit_requests",
+        "projects",
+        "project_files",
+        "project_updates"
+      ],
+      "rpcs": [
+        "can_manage_project",
+        "can_see_project"
+      ],
+      "authCalls": 0,
+      "storageCalls": 3,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/visit-requests.functions.ts",
+      "serverFunctions": 3,
+      "tables": [
+        "projects",
+        "departments",
+        "site_visit_requests",
+        "profiles",
+        "notifications"
+      ],
+      "rpcs": [
+        "has_role",
+        "can_manage_project",
+        "notify_super_admins"
+      ],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/lib/welcome-kit.server.ts",
+      "serverFunctions": 0,
+      "tables": [
+        "leads",
+        "profiles"
+      ],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/routes/_authenticated/payments.tsx",
+      "serverFunctions": 0,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/routes/_authenticated/route.tsx",
+      "serverFunctions": 0,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 1,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/routes/api/public/stale-lead-alerts.ts",
+      "serverFunctions": 0,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    },
+    {
+      "path": "src/start.ts",
+      "serverFunctions": 0,
+      "tables": [],
+      "rpcs": [],
+      "authCalls": 0,
+      "storageCalls": 0,
+      "usesCloudBoundary": true,
+      "migrationStatus": "pending"
+    }
+  ]
+}

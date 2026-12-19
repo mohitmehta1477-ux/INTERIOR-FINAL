@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Social Media Insights Dashboar",
+    "slug": "pa3f4cf100d804acebab0085f631b8595",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pa3f4cf100d804acebab0085f631b8595",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.socialmediainsightsdashb.b32wjd"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.socialmediainsightsdashb.b32wjd"
+    }
+  }
+}

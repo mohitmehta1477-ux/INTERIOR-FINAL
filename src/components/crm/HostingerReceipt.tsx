@@ -1,0 +1,14 @@
+import { useQuery } from '@tanstack/react-query';
+import { Printer } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { hostingerPublicPayment } from '@/lib/crm/hostinger-public-payment';
+type ReceiptDocument = { receipt_no:string;paid_on:string;customer_name:string;customer_email:string | null;quote_number:string;amount:number;taxable_amount:number;gst_amount:number;gst_percent:number;gst_enabled:boolean;method:string;company:{ name:string;address:string | null;phone:string | null;gstin:string | null } };
+const inr = (n:number) => new Intl.NumberFormat('en-IN',{ style:'currency',currency:'INR' }).format(n);
+export function HostingerReceipt({ token }:{ token:string }) {
+ const query = useQuery({ queryKey:['hostinger-receipt',token],queryFn:() => hostingerPublicPayment<ReceiptDocument>('receipt',{ token }) });
+ const doc = query.data;
+ return <main className="bg-background text-foreground min-h-screen px-4 py-8"><div className="mx-auto max-w-2xl">
+  {query.isLoading && <p>Preparing receipt…</p>}{query.error && <p role="alert">{query.error.message}</p>}
+  {doc && <><div className="mb-6 flex justify-end print:hidden"><Button variant="outline" onClick={() => window.print()}><Printer className="size-4" /> Print / download PDF</Button></div><header className="border-border flex flex-wrap justify-between gap-6 border-b pb-6"><div><h1 className="text-2xl font-semibold">{doc.company.name}</h1>{doc.company.address && <p className="text-muted-foreground mt-2 whitespace-pre-wrap text-sm">{doc.company.address}</p>}{doc.company.gstin && <p className="text-sm">GSTIN {doc.company.gstin}</p>}</div><div><p className="eyebrow">Payment receipt</p><p className="mt-2 font-semibold">{doc.receipt_no}</p><p className="text-muted-foreground text-sm">{new Date(doc.paid_on).toLocaleDateString('en-IN')}</p></div></header><section className="py-6"><p className="eyebrow">Received from</p><h2 className="mt-2 break-words text-xl">{doc.customer_name}</h2><p className="text-muted-foreground break-words text-sm">{doc.customer_email}</p><p className="text-muted-foreground mt-2 break-words text-sm">{doc.quote_number} · {doc.method === 'cash' ? 'Cash':'Online / UPI'}</p></section><dl className="border-border space-y-3 border-y py-6">{doc.gst_enabled && <><div className="flex justify-between gap-4"><dt>Taxable value</dt><dd>{inr(doc.taxable_amount)}</dd></div><div className="flex justify-between gap-4"><dt>GST @ {doc.gst_percent}%</dt><dd>{inr(doc.gst_amount)}</dd></div></>}<div className="flex justify-between gap-4 text-xl font-semibold"><dt>Total received</dt><dd>{inr(doc.amount)}</dd></div></dl></>}
+ </div></main>;
+}

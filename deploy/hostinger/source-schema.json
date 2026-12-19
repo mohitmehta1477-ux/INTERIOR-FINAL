@@ -1,0 +1,5323 @@
+{
+  "enums": {
+    "app_role": [
+      "super_admin",
+      "sales_head",
+      "sales_executive",
+      "customer",
+      "team_head",
+      "team_member",
+      "finance_head",
+      "finance_manager",
+      "finance_executive",
+      "hr_head",
+      "hr_executive",
+      "vendor"
+    ],
+    "escalation_status": [
+      "open",
+      "resolved",
+      "closed"
+    ]
+  },
+  "columns": [
+    {
+      "name": "key",
+      "type": "text",
+      "scale": null,
+      "table": "app_settings",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "app_settings",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "value",
+      "type": "jsonb",
+      "scale": null,
+      "table": "app_settings",
+      "default": "'{}'::jsonb",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "check_in",
+      "type": "text",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "check_out",
+      "type": "text",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "attendance",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "attendance",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "marked_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "attendance",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "work_date",
+      "type": "date",
+      "scale": null,
+      "table": "attendance",
+      "default": "CURRENT_DATE",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "approved_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "approved_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "attendance",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "actor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "audit_logs",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "entity_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "entity_label",
+      "type": "text",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "entity_type",
+      "type": "text",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "field_name",
+      "type": "text",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "audit_logs",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "new_value",
+      "type": "text",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "old_value",
+      "type": "text",
+      "scale": null,
+      "table": "audit_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "departments",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "scale": null,
+      "table": "departments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "head_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "departments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "departments",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "scale": null,
+      "table": "departments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "departments",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "designations",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "default_role",
+      "type": "app_role",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "designations",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_head",
+      "type": "bool",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "level",
+      "type": "text",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "reports_to_designation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "designations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "designations",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "requested_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "approver_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "requested_percent",
+      "type": "numeric",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": "'pending'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "decision_note",
+      "type": "text",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "used_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "kind",
+      "type": "text",
+      "scale": null,
+      "table": "discount_approvals",
+      "default": "'discount'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "employee_documents",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "employee_documents",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "employee_documents",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "doc_type",
+      "type": "text",
+      "scale": null,
+      "table": "employee_documents",
+      "default": "'other'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "storage_path",
+      "type": "text",
+      "scale": null,
+      "table": "employee_documents",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "file_name",
+      "type": "text",
+      "scale": null,
+      "table": "employee_documents",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "content_type",
+      "type": "text",
+      "scale": null,
+      "table": "employee_documents",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "size_bytes",
+      "type": "numeric",
+      "scale": null,
+      "table": "employee_documents",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "uploaded_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "employee_documents",
+      "default": "auth.uid()",
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "employee_documents",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "employee_documents",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "employee_personal_contacts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "personal_phone",
+      "type": "text",
+      "scale": null,
+      "table": "employee_personal_contacts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "employee_personal_contacts",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "content_type",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "escalation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "file_name",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "size_bytes",
+      "type": "numeric",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "storage_path",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "uploaded_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_attachments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "actor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_name",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_side",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "escalation_events",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "escalation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_events",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalation_events",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "closed_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "escalations",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "customer_feedback",
+      "type": "text",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "details",
+      "type": "text",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalations",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "raised_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "resolution_note",
+      "type": "text",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "resolved_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "resolved_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "escalation_status",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "escalations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "escalations",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "holidays",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "holiday_date",
+      "type": "date",
+      "scale": null,
+      "table": "holidays",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "holidays",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "scale": null,
+      "table": "holidays",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "holidays",
+      "default": "auth.uid()",
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "holidays",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "holidays",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "activity_type",
+      "type": "text",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "completed_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "lead_activities",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "duration_minutes",
+      "type": "numeric",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "lead_activities",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "outcome",
+      "type": "text",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "scheduled_for",
+      "type": "text",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "lead_activities",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "lead_activities",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "address",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "area_sqft",
+      "type": "numeric",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "assigned_to",
+      "type": "uuid",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "bhk",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "budget",
+      "type": "numeric",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "city",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "closed_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "leads",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "email",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "heard_from",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "leads",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "layout_url",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "lead_code",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "next_follow_up",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "phone",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "picture_url",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "pincode",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_type",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "property_type",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "requirement",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "source",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "state",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "leads",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "leads",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "leave_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decision_note",
+      "type": "text",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "end_date",
+      "type": "date",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "leave_requests",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "leave_type",
+      "type": "text",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "start_date",
+      "type": "date",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "leave_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "leave_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "scale": null,
+      "table": "notifications",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "notifications",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "notifications",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_read",
+      "type": "bool",
+      "scale": null,
+      "table": "notifications",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "link",
+      "type": "text",
+      "scale": null,
+      "table": "notifications",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "notifications",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "notifications",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "annual_ctc",
+      "type": "numeric",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "candidate_email",
+      "type": "text",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "candidate_name",
+      "type": "text",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "candidate_phone",
+      "type": "text",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "offer_letters",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "designation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "designation_title",
+      "type": "text",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "offer_letters",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "joining_date",
+      "type": "date",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "offer_letters",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "offer_letters",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "actor_email",
+      "type": "text",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_name",
+      "type": "text",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_side",
+      "type": "text",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "payment_events",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_events",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "payment_request_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_events",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "assigned_to",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "confirmed_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "confirmed_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "payment_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "customer_email",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "customer_name",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "customer_note",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "link_sent_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "method",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_payment_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "proof_path",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "public_token",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "purpose",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "requested_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "payment_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "payment_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "comments",
+      "type": "text",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "goals_met",
+      "type": "numeric",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "improvements",
+      "type": "text",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "period_month",
+      "type": "text",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "rating",
+      "type": "numeric",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "reviewer_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "strengths",
+      "type": "text",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "performance_reviews",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "scale": null,
+      "table": "permissions",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "permissions",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "permissions",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "resource",
+      "type": "text",
+      "scale": null,
+      "table": "permissions",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "company",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "profiles",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "designation",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "designation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "email",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "employee_code",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "full_name",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_active",
+      "type": "bool",
+      "scale": null,
+      "table": "profiles",
+      "default": "true",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "joined_on",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": "to_char((now() AT TIME ZONE 'Asia/Kolkata'::text), 'YYYY-MM-DD'::text)",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "manager_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "manager_locked",
+      "type": "bool",
+      "scale": null,
+      "table": "profiles",
+      "default": "false",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "phone",
+      "type": "text",
+      "scale": null,
+      "table": "profiles",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "profiles",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "actor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_assignments",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "from_department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "from_owner_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "to_department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "to_owner_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_assignments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "requested_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "old_date",
+      "type": "date",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "new_date",
+      "type": "date",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": "'pending'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_date_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "category",
+      "type": "text",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "content_type",
+      "type": "text",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_files",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "file_name",
+      "type": "text",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_files",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_customer_visible",
+      "type": "bool",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "size_bytes",
+      "type": "numeric",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "storage_path",
+      "type": "text",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_files",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "uploaded_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_files",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_handovers",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "requested_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "file_path",
+      "type": "text",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "file_name",
+      "type": "text",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "project_handovers",
+      "default": "'pending'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "customer_note",
+      "type": "text",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "execution_assigned_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_handovers",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_handovers",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_handovers",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "kind",
+      "type": "text",
+      "scale": null,
+      "table": "project_handovers",
+      "default": "'design'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "added_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_members",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_members",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_members",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_members",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "role_note",
+      "type": "text",
+      "scale": null,
+      "table": "project_members",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_members",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_payments",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "due_date",
+      "type": "date",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_payments",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "paid_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "recorded_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "reference",
+      "type": "text",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "stage",
+      "type": "text",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "project_payments",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_payments",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "task_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": "auth.uid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "log_date",
+      "type": "date",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": "CURRENT_DATE",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_task_logs",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_tasks",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "assigned_to",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "due_date",
+      "type": "date",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "project_tasks",
+      "default": "'todo'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_tasks",
+      "default": "auth.uid()",
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_tasks",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_tasks",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "start_date",
+      "type": "date",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "attachment_path",
+      "type": "text",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "attachment_name",
+      "type": "text",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "deliverable",
+      "type": "text",
+      "scale": null,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "sort_order",
+      "type": "int4",
+      "scale": 0,
+      "table": "project_tasks",
+      "default": null,
+      "nullable": true,
+      "precision": 32
+    },
+    {
+      "name": "dates_locked",
+      "type": "bool",
+      "scale": null,
+      "table": "project_tasks",
+      "default": "true",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "actor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "project_updates",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "email_sent",
+      "type": "bool",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "event_type",
+      "type": "text",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_updates",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_internal",
+      "type": "bool",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "title",
+      "type": "text",
+      "scale": null,
+      "table": "project_updates",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "advance_paid",
+      "type": "numeric",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "projects",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "customer_email",
+      "type": "text",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "customer_name",
+      "type": "text",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "customer_user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "end_date",
+      "type": "date",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "notify_customer",
+      "type": "bool",
+      "scale": null,
+      "table": "projects",
+      "default": "true",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "owner_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "services",
+      "type": "jsonb",
+      "scale": null,
+      "table": "projects",
+      "default": "'{}'::jsonb",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "start_date",
+      "type": "date",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "total_amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "projects",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "parent_project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "awaiting_construction_head",
+      "type": "bool",
+      "scale": null,
+      "table": "projects",
+      "default": "false",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "selected_vendor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "projects",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "actor_label",
+      "type": "text",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "quotation_status_history",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "advance_amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "advance_label",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "advance_percent",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "apons",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "area_sqft",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "assigned_department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "balance_label",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "customer_email",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "customer_name",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "customer_remark",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "discount_amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "discount_percent",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "gst_amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "gst_enabled",
+      "type": "bool",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotations",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "items",
+      "type": "jsonb",
+      "scale": null,
+      "table": "quotations",
+      "default": "'{}'::jsonb",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "mrp",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "paid_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "payment_reference",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "public_token",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "quote_number",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "rate_per_sqft",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "revision_note",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "root_quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "sent_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "subtotal",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "superseded_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "tax_percent",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "total_amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "valid_until",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "version",
+      "type": "int4",
+      "scale": 0,
+      "table": "quotations",
+      "default": null,
+      "nullable": false,
+      "precision": 32
+    },
+    {
+      "name": "viewed_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "payment_schedule",
+      "type": "jsonb",
+      "scale": null,
+      "table": "quotations",
+      "default": "'[]'::jsonb",
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "payment_type",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": "'parts'::text",
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "parts_count",
+      "type": "int4",
+      "scale": 0,
+      "table": "quotations",
+      "default": "5",
+      "nullable": true,
+      "precision": 32
+    },
+    {
+      "name": "purpose",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "special_requirements",
+      "type": "text",
+      "scale": null,
+      "table": "quotations",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "fy",
+      "type": "text",
+      "scale": null,
+      "table": "receipt_counters",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "last_seq",
+      "type": "numeric",
+      "scale": null,
+      "table": "receipt_counters",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "receipt_counters",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "fy",
+      "type": "text",
+      "scale": null,
+      "table": "receipts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "receipts",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "issued_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "receipts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "payment_request_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "receipts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "receipt_no",
+      "type": "text",
+      "scale": null,
+      "table": "receipts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "seq",
+      "type": "numeric",
+      "scale": null,
+      "table": "receipts",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "refund_requests",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "payment_request_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "reason",
+      "type": "text",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "refund_requests",
+      "default": "'pending'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "requested_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "refund_requests",
+      "default": "auth.uid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "decided_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decision_note",
+      "type": "text",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "processed_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "reference",
+      "type": "text",
+      "scale": null,
+      "table": "refund_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "refund_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "refund_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "allowances",
+      "type": "numeric",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "basic",
+      "type": "numeric",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "salary_slips",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "days_paid",
+      "type": "numeric",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "deductions",
+      "type": "numeric",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "hra",
+      "type": "numeric",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "salary_slips",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "notes",
+      "type": "text",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "period_month",
+      "type": "text",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "salary_slips",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "salary_slips",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "sales_targets",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "sales_targets",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "sales_targets",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "lead_target",
+      "type": "numeric",
+      "scale": null,
+      "table": "sales_targets",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "period_month",
+      "type": "text",
+      "scale": null,
+      "table": "sales_targets",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "revenue_target",
+      "type": "numeric",
+      "scale": null,
+      "table": "sales_targets",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "sales_targets",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "sales_targets",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "services",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "default_amount",
+      "type": "numeric",
+      "scale": null,
+      "table": "services",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "department_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "services",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "services",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_active",
+      "type": "bool",
+      "scale": null,
+      "table": "services",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "scale": null,
+      "table": "services",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "requested_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "visit_date",
+      "type": "date",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "purpose",
+      "type": "text",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": "'pending'::text",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "approver_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decided_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "decision_note",
+      "type": "text",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "used_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "site_visit_requests",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "scale": null,
+      "table": "user_permissions",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "user_permissions",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "expires_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "user_permissions",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "granted_by",
+      "type": "uuid",
+      "scale": null,
+      "table": "user_permissions",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "user_permissions",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "module",
+      "type": "text",
+      "scale": null,
+      "table": "user_permissions",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "scale": null,
+      "table": "user_permissions",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "user_permissions",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "user_permissions",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "user_roles",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "user_roles",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "role",
+      "type": "app_role",
+      "scale": null,
+      "table": "user_roles",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "user_roles",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "vendor_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "quotation_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "rates",
+      "type": "jsonb",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "total",
+      "type": "numeric",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "submitted_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "vendor_bids",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "vendors",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "name",
+      "type": "text",
+      "scale": null,
+      "table": "vendors",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "address",
+      "type": "text",
+      "scale": null,
+      "table": "vendors",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "pincode",
+      "type": "text",
+      "scale": null,
+      "table": "vendors",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "phone",
+      "type": "text",
+      "scale": null,
+      "table": "vendors",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "is_active",
+      "type": "bool",
+      "scale": null,
+      "table": "vendors",
+      "default": "true",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "vendors",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "id",
+      "type": "uuid",
+      "scale": null,
+      "table": "work_logs",
+      "default": "gen_random_uuid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "user_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "work_logs",
+      "default": "auth.uid()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "project_id",
+      "type": "uuid",
+      "scale": null,
+      "table": "work_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "log_date",
+      "type": "date",
+      "scale": null,
+      "table": "work_logs",
+      "default": "((now() AT TIME ZONE 'Asia/Kolkata'::text))::date",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "hours",
+      "type": "numeric",
+      "scale": null,
+      "table": "work_logs",
+      "default": null,
+      "nullable": true,
+      "precision": null
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "scale": null,
+      "table": "work_logs",
+      "default": null,
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "work_logs",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamptz",
+      "scale": null,
+      "table": "work_logs",
+      "default": "now()",
+      "nullable": false,
+      "precision": null
+    }
+  ],
+  "constraints": [
+    {
+      "name": "app_settings_pkey",
+      "type": "p",
+      "table": "app_settings",
+      "definition": "PRIMARY KEY (key)"
+    },
+    {
+      "name": "attendance_pkey",
+      "type": "p",
+      "table": "attendance",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "audit_logs_pkey",
+      "type": "p",
+      "table": "audit_logs",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "departments_pkey",
+      "type": "p",
+      "table": "departments",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "designations_pkey",
+      "type": "p",
+      "table": "designations",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "discount_approvals_approver_id_fkey",
+      "type": "f",
+      "table": "discount_approvals",
+      "definition": "FOREIGN KEY (approver_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "discount_approvals_decided_by_fkey",
+      "type": "f",
+      "table": "discount_approvals",
+      "definition": "FOREIGN KEY (decided_by) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "discount_approvals_lead_id_fkey",
+      "type": "f",
+      "table": "discount_approvals",
+      "definition": "FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "discount_approvals_pkey",
+      "type": "p",
+      "table": "discount_approvals",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "discount_approvals_quotation_id_fkey",
+      "type": "f",
+      "table": "discount_approvals",
+      "definition": "FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "discount_approvals_requested_by_fkey",
+      "type": "f",
+      "table": "discount_approvals",
+      "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "employee_documents_pkey",
+      "type": "p",
+      "table": "employee_documents",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "employee_personal_contacts_pkey",
+      "type": "p",
+      "table": "employee_personal_contacts",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "name": "employee_personal_contacts_user_id_fkey",
+      "type": "f",
+      "table": "employee_personal_contacts",
+      "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "escalation_attachments_pkey",
+      "type": "p",
+      "table": "escalation_attachments",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "escalation_events_pkey",
+      "type": "p",
+      "table": "escalation_events",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "escalations_pkey",
+      "type": "p",
+      "table": "escalations",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "holidays_holiday_date_key",
+      "type": "u",
+      "table": "holidays",
+      "definition": "UNIQUE (holiday_date)"
+    },
+    {
+      "name": "holidays_pkey",
+      "type": "p",
+      "table": "holidays",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "lead_activities_pkey",
+      "type": "p",
+      "table": "lead_activities",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "leads_pkey",
+      "type": "p",
+      "table": "leads",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "leave_requests_pkey",
+      "type": "p",
+      "table": "leave_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "notifications_pkey",
+      "type": "p",
+      "table": "notifications",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "offer_letters_pkey",
+      "type": "p",
+      "table": "offer_letters",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "payment_events_pkey",
+      "type": "p",
+      "table": "payment_events",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "payment_requests_pkey",
+      "type": "p",
+      "table": "payment_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "performance_reviews_pkey",
+      "type": "p",
+      "table": "performance_reviews",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "permissions_pkey",
+      "type": "p",
+      "table": "permissions",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "profiles_pkey",
+      "type": "p",
+      "table": "profiles",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_assignments_pkey",
+      "type": "p",
+      "table": "project_assignments",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_date_requests_pkey",
+      "type": "p",
+      "table": "project_date_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_date_requests_project_id_fkey",
+      "type": "f",
+      "table": "project_date_requests",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_files_pkey",
+      "type": "p",
+      "table": "project_files",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_handovers_pkey",
+      "type": "p",
+      "table": "project_handovers",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_handovers_project_id_fkey",
+      "type": "f",
+      "table": "project_handovers",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_members_pkey",
+      "type": "p",
+      "table": "project_members",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_payments_pkey",
+      "type": "p",
+      "table": "project_payments",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_task_logs_pkey",
+      "type": "p",
+      "table": "project_task_logs",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_task_logs_project_id_fkey",
+      "type": "f",
+      "table": "project_task_logs",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_task_logs_task_id_fkey",
+      "type": "f",
+      "table": "project_task_logs",
+      "definition": "FOREIGN KEY (task_id) REFERENCES project_tasks(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_tasks_pkey",
+      "type": "p",
+      "table": "project_tasks",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "project_tasks_project_id_fkey",
+      "type": "f",
+      "table": "project_tasks",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "project_updates_pkey",
+      "type": "p",
+      "table": "project_updates",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "projects_parent_project_id_fkey",
+      "type": "f",
+      "table": "projects",
+      "definition": "FOREIGN KEY (parent_project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "projects_pkey",
+      "type": "p",
+      "table": "projects",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "projects_selected_vendor_id_fkey",
+      "type": "f",
+      "table": "projects",
+      "definition": "FOREIGN KEY (selected_vendor_id) REFERENCES vendors(user_id)"
+    },
+    {
+      "name": "quotation_status_history_pkey",
+      "type": "p",
+      "table": "quotation_status_history",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "quotations_pkey",
+      "type": "p",
+      "table": "quotations",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "receipt_counters_pkey",
+      "type": "p",
+      "table": "receipt_counters",
+      "definition": "PRIMARY KEY (fy)"
+    },
+    {
+      "name": "receipts_pkey",
+      "type": "p",
+      "table": "receipts",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "refund_requests_amount_check",
+      "type": "c",
+      "table": "refund_requests",
+      "definition": "CHECK ((amount > (0)::numeric))"
+    },
+    {
+      "name": "refund_requests_payment_request_id_fkey",
+      "type": "f",
+      "table": "refund_requests",
+      "definition": "FOREIGN KEY (payment_request_id) REFERENCES payment_requests(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "refund_requests_pkey",
+      "type": "p",
+      "table": "refund_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "refund_requests_project_id_fkey",
+      "type": "f",
+      "table": "refund_requests",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "salary_slips_pkey",
+      "type": "p",
+      "table": "salary_slips",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "sales_targets_pkey",
+      "type": "p",
+      "table": "sales_targets",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "services_pkey",
+      "type": "p",
+      "table": "services",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "site_visit_requests_pkey",
+      "type": "p",
+      "table": "site_visit_requests",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "site_visit_requests_project_id_fkey",
+      "type": "f",
+      "table": "site_visit_requests",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE"
+    },
+    {
+      "name": "user_permissions_pkey",
+      "type": "p",
+      "table": "user_permissions",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "user_roles_pkey",
+      "type": "p",
+      "table": "user_roles",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "vendor_bids_pkey",
+      "type": "p",
+      "table": "vendor_bids",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "vendor_bids_project_id_fkey",
+      "type": "f",
+      "table": "vendor_bids",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id)"
+    },
+    {
+      "name": "vendor_bids_project_id_vendor_id_key",
+      "type": "u",
+      "table": "vendor_bids",
+      "definition": "UNIQUE (project_id, vendor_id)"
+    },
+    {
+      "name": "vendor_bids_quotation_id_fkey",
+      "type": "f",
+      "table": "vendor_bids",
+      "definition": "FOREIGN KEY (quotation_id) REFERENCES quotations(id)"
+    },
+    {
+      "name": "vendor_bids_vendor_id_fkey",
+      "type": "f",
+      "table": "vendor_bids",
+      "definition": "FOREIGN KEY (vendor_id) REFERENCES vendors(user_id)"
+    },
+    {
+      "name": "vendors_pkey",
+      "type": "p",
+      "table": "vendors",
+      "definition": "PRIMARY KEY (user_id)"
+    },
+    {
+      "name": "vendors_user_id_fkey",
+      "type": "f",
+      "table": "vendors",
+      "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id)"
+    },
+    {
+      "name": "work_logs_pkey",
+      "type": "p",
+      "table": "work_logs",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "work_logs_project_id_fkey",
+      "type": "f",
+      "table": "work_logs",
+      "definition": "FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE SET NULL"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "app_settings_pkey",
+      "table": "app_settings",
+      "definition": "CREATE UNIQUE INDEX app_settings_pkey ON public.app_settings USING btree (key)"
+    },
+    {
+      "name": "attendance_pkey",
+      "table": "attendance",
+      "definition": "CREATE UNIQUE INDEX attendance_pkey ON public.attendance USING btree (id)"
+    },
+    {
+      "name": "attendance_user_date_uk",
+      "table": "attendance",
+      "definition": "CREATE UNIQUE INDEX attendance_user_date_uk ON public.attendance USING btree (user_id, work_date)"
+    },
+    {
+      "name": "audit_logs_pkey",
+      "table": "audit_logs",
+      "definition": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+    },
+    {
+      "name": "departments_pkey",
+      "table": "departments",
+      "definition": "CREATE UNIQUE INDEX departments_pkey ON public.departments USING btree (id)"
+    },
+    {
+      "name": "designations_pkey",
+      "table": "designations",
+      "definition": "CREATE UNIQUE INDEX designations_pkey ON public.designations USING btree (id)"
+    },
+    {
+      "name": "discount_approvals_lead_idx",
+      "table": "discount_approvals",
+      "definition": "CREATE INDEX discount_approvals_lead_idx ON public.discount_approvals USING btree (lead_id, status)"
+    },
+    {
+      "name": "discount_approvals_pkey",
+      "table": "discount_approvals",
+      "definition": "CREATE UNIQUE INDEX discount_approvals_pkey ON public.discount_approvals USING btree (id)"
+    },
+    {
+      "name": "employee_documents_pkey",
+      "table": "employee_documents",
+      "definition": "CREATE UNIQUE INDEX employee_documents_pkey ON public.employee_documents USING btree (id)"
+    },
+    {
+      "name": "employee_personal_contacts_pkey",
+      "table": "employee_personal_contacts",
+      "definition": "CREATE UNIQUE INDEX employee_personal_contacts_pkey ON public.employee_personal_contacts USING btree (user_id)"
+    },
+    {
+      "name": "escalation_attachments_pkey",
+      "table": "escalation_attachments",
+      "definition": "CREATE UNIQUE INDEX escalation_attachments_pkey ON public.escalation_attachments USING btree (id)"
+    },
+    {
+      "name": "escalation_events_pkey",
+      "table": "escalation_events",
+      "definition": "CREATE UNIQUE INDEX escalation_events_pkey ON public.escalation_events USING btree (id)"
+    },
+    {
+      "name": "escalations_pkey",
+      "table": "escalations",
+      "definition": "CREATE UNIQUE INDEX escalations_pkey ON public.escalations USING btree (id)"
+    },
+    {
+      "name": "holidays_holiday_date_key",
+      "table": "holidays",
+      "definition": "CREATE UNIQUE INDEX holidays_holiday_date_key ON public.holidays USING btree (holiday_date)"
+    },
+    {
+      "name": "holidays_pkey",
+      "table": "holidays",
+      "definition": "CREATE UNIQUE INDEX holidays_pkey ON public.holidays USING btree (id)"
+    },
+    {
+      "name": "lead_activities_pkey",
+      "table": "lead_activities",
+      "definition": "CREATE UNIQUE INDEX lead_activities_pkey ON public.lead_activities USING btree (id)"
+    },
+    {
+      "name": "leads_pkey",
+      "table": "leads",
+      "definition": "CREATE UNIQUE INDEX leads_pkey ON public.leads USING btree (id)"
+    },
+    {
+      "name": "leave_requests_pkey",
+      "table": "leave_requests",
+      "definition": "CREATE UNIQUE INDEX leave_requests_pkey ON public.leave_requests USING btree (id)"
+    },
+    {
+      "name": "notifications_pkey",
+      "table": "notifications",
+      "definition": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+    },
+    {
+      "name": "offer_letters_pkey",
+      "table": "offer_letters",
+      "definition": "CREATE UNIQUE INDEX offer_letters_pkey ON public.offer_letters USING btree (id)"
+    },
+    {
+      "name": "payment_events_pkey",
+      "table": "payment_events",
+      "definition": "CREATE UNIQUE INDEX payment_events_pkey ON public.payment_events USING btree (id)"
+    },
+    {
+      "name": "payment_requests_pkey",
+      "table": "payment_requests",
+      "definition": "CREATE UNIQUE INDEX payment_requests_pkey ON public.payment_requests USING btree (id)"
+    },
+    {
+      "name": "performance_reviews_pkey",
+      "table": "performance_reviews",
+      "definition": "CREATE UNIQUE INDEX performance_reviews_pkey ON public.performance_reviews USING btree (id)"
+    },
+    {
+      "name": "permissions_pkey",
+      "table": "permissions",
+      "definition": "CREATE UNIQUE INDEX permissions_pkey ON public.permissions USING btree (id)"
+    },
+    {
+      "name": "profiles_pkey",
+      "table": "profiles",
+      "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+    },
+    {
+      "name": "project_assignments_pkey",
+      "table": "project_assignments",
+      "definition": "CREATE UNIQUE INDEX project_assignments_pkey ON public.project_assignments USING btree (id)"
+    },
+    {
+      "name": "project_date_requests_pkey",
+      "table": "project_date_requests",
+      "definition": "CREATE UNIQUE INDEX project_date_requests_pkey ON public.project_date_requests USING btree (id)"
+    },
+    {
+      "name": "project_files_pkey",
+      "table": "project_files",
+      "definition": "CREATE UNIQUE INDEX project_files_pkey ON public.project_files USING btree (id)"
+    },
+    {
+      "name": "handovers_one_pending",
+      "table": "project_handovers",
+      "definition": "CREATE UNIQUE INDEX handovers_one_pending ON public.project_handovers USING btree (project_id) WHERE (status = 'pending'::text)"
+    },
+    {
+      "name": "project_handovers_pkey",
+      "table": "project_handovers",
+      "definition": "CREATE UNIQUE INDEX project_handovers_pkey ON public.project_handovers USING btree (id)"
+    },
+    {
+      "name": "project_handovers_project_idx",
+      "table": "project_handovers",
+      "definition": "CREATE INDEX project_handovers_project_idx ON public.project_handovers USING btree (project_id)"
+    },
+    {
+      "name": "project_members_pkey",
+      "table": "project_members",
+      "definition": "CREATE UNIQUE INDEX project_members_pkey ON public.project_members USING btree (id)"
+    },
+    {
+      "name": "project_payments_pkey",
+      "table": "project_payments",
+      "definition": "CREATE UNIQUE INDEX project_payments_pkey ON public.project_payments USING btree (id)"
+    },
+    {
+      "name": "project_task_logs_pkey",
+      "table": "project_task_logs",
+      "definition": "CREATE UNIQUE INDEX project_task_logs_pkey ON public.project_task_logs USING btree (id)"
+    },
+    {
+      "name": "project_tasks_pkey",
+      "table": "project_tasks",
+      "definition": "CREATE UNIQUE INDEX project_tasks_pkey ON public.project_tasks USING btree (id)"
+    },
+    {
+      "name": "project_updates_pkey",
+      "table": "project_updates",
+      "definition": "CREATE UNIQUE INDEX project_updates_pkey ON public.project_updates USING btree (id)"
+    },
+    {
+      "name": "projects_origin_quote_unique",
+      "table": "projects",
+      "definition": "CREATE UNIQUE INDEX projects_origin_quote_unique ON public.projects USING btree (quotation_id) WHERE (quotation_id IS NOT NULL)"
+    },
+    {
+      "name": "projects_pkey",
+      "table": "projects",
+      "definition": "CREATE UNIQUE INDEX projects_pkey ON public.projects USING btree (id)"
+    },
+    {
+      "name": "quotation_status_history_pkey",
+      "table": "quotation_status_history",
+      "definition": "CREATE UNIQUE INDEX quotation_status_history_pkey ON public.quotation_status_history USING btree (id)"
+    },
+    {
+      "name": "quotations_pkey",
+      "table": "quotations",
+      "definition": "CREATE UNIQUE INDEX quotations_pkey ON public.quotations USING btree (id)"
+    },
+    {
+      "name": "receipt_counters_pkey",
+      "table": "receipt_counters",
+      "definition": "CREATE UNIQUE INDEX receipt_counters_pkey ON public.receipt_counters USING btree (fy)"
+    },
+    {
+      "name": "receipts_payment_request_id_key",
+      "table": "receipts",
+      "definition": "CREATE UNIQUE INDEX receipts_payment_request_id_key ON public.receipts USING btree (payment_request_id)"
+    },
+    {
+      "name": "receipts_pkey",
+      "table": "receipts",
+      "definition": "CREATE UNIQUE INDEX receipts_pkey ON public.receipts USING btree (id)"
+    },
+    {
+      "name": "refund_requests_pkey",
+      "table": "refund_requests",
+      "definition": "CREATE UNIQUE INDEX refund_requests_pkey ON public.refund_requests USING btree (id)"
+    },
+    {
+      "name": "salary_slips_pkey",
+      "table": "salary_slips",
+      "definition": "CREATE UNIQUE INDEX salary_slips_pkey ON public.salary_slips USING btree (id)"
+    },
+    {
+      "name": "sales_targets_pkey",
+      "table": "sales_targets",
+      "definition": "CREATE UNIQUE INDEX sales_targets_pkey ON public.sales_targets USING btree (id)"
+    },
+    {
+      "name": "services_pkey",
+      "table": "services",
+      "definition": "CREATE UNIQUE INDEX services_pkey ON public.services USING btree (id)"
+    },
+    {
+      "name": "site_visit_requests_pkey",
+      "table": "site_visit_requests",
+      "definition": "CREATE UNIQUE INDEX site_visit_requests_pkey ON public.site_visit_requests USING btree (id)"
+    },
+    {
+      "name": "user_permissions_pkey",
+      "table": "user_permissions",
+      "definition": "CREATE UNIQUE INDEX user_permissions_pkey ON public.user_permissions USING btree (id)"
+    },
+    {
+      "name": "user_roles_pkey",
+      "table": "user_roles",
+      "definition": "CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (id)"
+    },
+    {
+      "name": "user_roles_user_id_role_key",
+      "table": "user_roles",
+      "definition": "CREATE UNIQUE INDEX user_roles_user_id_role_key ON public.user_roles USING btree (user_id, role)"
+    },
+    {
+      "name": "vendor_bids_pkey",
+      "table": "vendor_bids",
+      "definition": "CREATE UNIQUE INDEX vendor_bids_pkey ON public.vendor_bids USING btree (id)"
+    },
+    {
+      "name": "vendor_bids_project_id_vendor_id_key",
+      "table": "vendor_bids",
+      "definition": "CREATE UNIQUE INDEX vendor_bids_project_id_vendor_id_key ON public.vendor_bids USING btree (project_id, vendor_id)"
+    },
+    {
+      "name": "vendors_pkey",
+      "table": "vendors",
+      "definition": "CREATE UNIQUE INDEX vendors_pkey ON public.vendors USING btree (user_id)"
+    },
+    {
+      "name": "work_logs_pkey",
+      "table": "work_logs",
+      "definition": "CREATE UNIQUE INDEX work_logs_pkey ON public.work_logs USING btree (id)"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[
+ {
+  "capability": "code",
+  "source": "video-approval-workflow-main.zip",
+  "outcome": "imported as-is (re-import of the same Lovable project)",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "deploy/hostinger/*.sql",
+  "outcome": "kept on Hostinger MySQL (user instruction: Hostinger MySQL only, no Cloud/Supabase)",
+  "status": "preserved",
+  "next_action": "user imports all-additive-tables.sql on Hostinger (four new tables on 19 Dec)"
+ },
+ {
+  "capability": "records",
+  "source": "Hostinger MySQL",
+  "outcome": "stay on Hostinger",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "auth identities",
+  "source": "hostinger_identities / hostinger_sessions",
+  "outcome": "stay on Hostinger",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "authorization",
+  "source": "HRMS hierarchy in MySQL modules",
+  "outcome": "preserved",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "uploaded file bytes",
+  "source": "Hostinger disk / MySQL blobs",
+  "outcome": "stay on Hostinger",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "external providers",
+  "source": "SMTP, YouTube, Facebook, Instagram, Meta Ads, Google Ads",
+  "outcome": "preserved",
+  "status": "pending",
+  "next_action": "real-account tests by user"
+ },
+ {
+  "capability": "public endpoints, callbacks, schedules",
+  "source": "/api/public/*, launcher background jobs",
+  "outcome": "preserved",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "secrets",
+  "source": "Hostinger panel env",
+  "outcome": "stay in Hostinger panel",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "cutover",
+  "source": "Hostinger",
+  "outcome": "not deployed (user instruction)",
+  "status": "pending",
+  "next_action": "user deploys"
+ },
+ {
+  "capability": "verification",
+  "source": "vitest suites",
+  "outcome": "113 app tests and 406 Hostinger tests on a private MariaDB pass after this import and the audit changes (19 Dec); screens used in the built app on a sample database",
+  "status": "verified",
+  "next_action": "real-account and Hostinger checks by user"
+ }
+]
